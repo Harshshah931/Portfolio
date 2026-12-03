@@ -1,72 +1,26 @@
-# Harsh Shah — Portfolio
+# Harsh Shah — Animated Portfolio
 
-**Live site:** [harshshah931.github.io/Portfolio](https://harshshah931.github.io/Portfolio/)
+[Open the portfolio](https://harshshah931.github.io/Portfolio/)
 
-A personal portfolio built to showcase my work as an AI/ML Engineer & Software Developer — featuring an interactive 3D hero scene, animated project case studies, and a live achievements timeline.
+## Build
 
-![Status](https://img.shields.io/badge/status-live-brightgreen)
-![Built with React](https://img.shields.io/badge/built%20with-React-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/bundler-Vite-646CFF?logo=vite&logoColor=white)
-![TypeScript](https://img.shields.io/badge/language-TypeScript-3178C6?logo=typescript&logoColor=white)
+Use Node.js 20 or newer. Run `npm run build` in this folder to regenerate `dist/`. The build uses Node’s built-in libraries. To serve the result locally, run `python3 -m http.server 8000 --directory dist` and open `http://localhost:8000`.
 
----
+## Content and presentation
 
-## ✨ Features
+- `src/content.json` contains the profile, case studies, links, skills, and achievements.
+- `scripts/build.mjs` renders the HTML, project index, and screenshot captions, and versions the CSS and JavaScript filenames.
+- `assets/site.css` defines typography, layout, responsive breakpoints, and animation.
+- `assets/site.js` controls the project tabs, gallery, reading progress, motion preference, and legacy bookmarks.
+- `assets/field-model.js`, `assets/field-gpu.js`, and `assets/motion.js` define the sculpture geometry, surface shader, and input handling.
+- `assets/sculptures/` contains the poster and loop used for the knot on devices without WebGL. `assets/projects/` holds gameplay images, report previews, artwork, and project screenshots.
 
-- **Interactive 3D hero** — a distorted, mouse-reactive core built with React Three Fiber, with ambient particles and glowing accents
-- **Cinematic animations** — scroll-triggered reveals and smooth page transitions powered by Framer Motion and Lenis
-- **Project case studies** — click any project card to open a detailed modal with a full write-up, key engineering highlights, tech stack, and links to the live demo / GitHub repo
-- **Achievements timeline** — a running record of certifications, leadership roles, and milestones
-- **Fully responsive** — dark, glass-morphic design that adapts cleanly from mobile to desktop
+## Controls
 
-## 🛠️ Tech Stack
+The knot turns gently at rest and responds to the pointer. Drag to adjust its angle, or focus it and use the arrow keys. Home restores the viewing angle. The animation respects the visitor’s operating-system motion preference.
 
-| Category | Tools |
-|---|---|
-| Framework | React 19, Vite, TypeScript |
-| Styling | Tailwind CSS v4 |
-| 3D / Graphics | Three.js, React Three Fiber, @react-three/drei |
-| Animation | Framer Motion, Lenis (smooth scroll) |
-| Icons | React Icons |
-| Deployment | GitHub Actions → GitHub Pages |
+Choose a project to switch the featured interface. The project selector also supports cursor keys, Home, and End. Click a project card to open its case study. Demo, repository, and LinkedIn links open their own destinations. Select a screenshot to enlarge it, use the left and right keys to browse, and press Escape to close.
 
-## 📂 Project Structure
+## GitHub Pages
 
-```
-src/
-├── assets/          # Images and static media
-├── components/      # Reusable UI components (Navbar, ProjectCard, ProjectModal)
-├── data/            # Centralized content (profile, projects, skills, achievements)
-├── hooks/           # Custom React hooks
-├── sections/        # Page sections (Hero, About, Projects, Skills, Achievements, Contact)
-└── three/           # React Three Fiber scene components
-```
-
-## 🚀 Running Locally
-
-```bash
-git clone https://github.com/Harshshah931/Portfolio.git
-cd Portfolio
-npm install
-npm run dev
-```
-
-The site will be available at `http://localhost:5173`.
-
-### Build for production
-
-```bash
-npm run build
-```
-
-Output is generated in the `dist/` folder.
-
-## 📬 Contact
-
-- **Email:** [harshnshahbd@gmail.com](mailto:harshnshahbd@gmail.com)
-- **LinkedIn:** [linkedin.com/in/harsh-shah-004249369](https://linkedin.com/in/harsh-shah-004249369)
-- **GitHub:** [@Harshshah931](https://github.com/Harshshah931)
-
----
-
-*Designed and built by Harsh Shah — B.Tech AI/ML, Thakur College of Engineering & Technology (TCET), Mumbai.*
+The existing GitHub Actions workflow builds the site and deploys `dist/` on pushes to `main` when Pages uses GitHub Actions. Relative page and asset paths work under `/Portfolio/`, and links in the original `#/projects/SLUG` format continue to open their case studies.

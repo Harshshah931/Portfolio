@@ -1,0 +1,510 @@
+{
+  "profile": {
+    "name": "Harsh Shah",
+    "role": "AI/ML Engineer & Software Developer",
+    "tagline": "I build intelligent systems and clean, scalable software.",
+    "bio": "I’m studying Artificial Intelligence and Machine Learning at Thakur College of Engineering & Technology in Mumbai (Class of 2028). I build full-stack applications and work with data in Python. My projects range from a chess engine that evaluates its next move to a puzzle game that suggests the next move.",
+    "location": "Mumbai, India",
+    "email": "harshnshahbd@gmail.com",
+    "socials": {
+      "github": "https://github.com/Harshshah931",
+      "linkedin": "https://linkedin.com/in/harsh-shah-004249369"
+    }
+  },
+  "projects": [
+    {
+      "slug": "chess-ai",
+      "title": "Chess AI",
+      "description": "A browser chess game with three difficulty levels and a TypeScript engine that chooses moves using minimax and alpha-beta pruning.",
+      "longDescription": "An interactive web-based chess application engineered with modern TypeScript and Next.js. Powered by a minimax game-tree search engine optimized with alpha-beta pruning, piece-square evaluation heuristics, and full move validation. Players can challenge the AI opponent across tactical search depths with real-time board evaluation.",
+      "features": [
+        "Three difficulty levels, move history, undo, and a board that can be flipped",
+        "Legal move validation for castling, en passant, promotion, check, and checkmate",
+        "Piece-square tables and king-safety heuristics for position evaluation",
+        "Live board evaluation and FEN support in a responsive Next.js interface"
+      ],
+      "caseStudy": [
+        {
+          "heading": "The Problem",
+          "body": "Most beginner chess engines online are either too weak to be interesting or too opaque to learn from — a black box that just makes moves. I wanted to build one from the ground up where the decision-making logic was actually mine, not a wrapped third-party engine."
+        },
+        {
+          "heading": "Why I Built It",
+          "body": "Chess is a classic testbed for AI game-tree search, and I wanted hands-on experience implementing minimax and alpha-beta pruning myself rather than just studying them theoretically. Building a full playable interface on top of it also meant tackling real move validation, board state management, and UI responsiveness — not just the algorithm in isolation."
+        },
+        {
+          "heading": "What It Does",
+          "body": "A fully playable chess board in the browser where you play against an AI opponent. The engine evaluates positions using piece-square tables and king safety heuristics, searches the game tree with minimax, and prunes irrelevant branches with alpha-beta pruning to keep response times fast even at deeper search levels."
+        },
+        {
+          "heading": "Engineering Highlights",
+          "body": "Full FEN notation support for board state representation, real-time legal move validation to prevent illegal plays, and a search algorithm that balances look-ahead depth against response time. Built with Next.js and TypeScript, and deployed live on Vercel."
+        }
+      ],
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Minimax",
+        "AI",
+        "Alpha-Beta Pruning"
+      ],
+      "images": [
+        "assets/projects/chess-ai/1.webp"
+      ],
+      "link": "https://chess-ai-smoky.vercel.app/",
+      "repo": "https://github.com/Harshshah931/chess-ai",
+      "featured": true
+    },
+    {
+      "slug": "online-banking-system",
+      "title": "Online Banking System",
+      "description": "A Java banking simulation for deposits, withdrawals, and transfers, with separate customer and administrator views.",
+      "longDescription": "The application follows an account from registration to its transaction history. Java Servlets handle requests, JSP renders the customer and admin screens, and JDBC writes account changes to MySQL.",
+      "features": [
+        "Customer registration, sign-in, and transaction PINs",
+        "Balance checks, JDBC transactions, and rollback handling",
+        "A Bootstrap 5 interface with transaction filters and an admin overview"
+      ],
+      "caseStudy": [
+        {
+          "heading": "Account workflow",
+          "body": "A customer receives an account number at registration and uses a transaction PIN to confirm deposits, withdrawals, and transfers. The history view can be filtered by date and transaction type."
+        },
+        {
+          "heading": "Transaction handling",
+          "body": "The service layer checks balances before a withdrawal. A transfer updates both accounts within a database transaction so a failed update can roll back. A session filter limits access to authenticated pages."
+        }
+      ],
+      "tags": [
+        "Java",
+        "JSP",
+        "Servlets",
+        "MySQL",
+        "JDBC"
+      ],
+      "images": [
+        "assets/projects/online-banking-system/1.webp",
+        "assets/projects/online-banking-system/2.webp",
+        "assets/projects/online-banking-system/3.webp",
+        "assets/projects/online-banking-system/4.webp",
+        "assets/projects/online-banking-system/5.webp"
+      ],
+      "repo": "https://github.com/Harshshah931/OnlineBankingSystem",
+      "featured": true
+    },
+    {
+      "slug": "edumanage-erp",
+      "title": "EduManage ERP",
+      "description": "A college management application with separate portals for administrators, faculty, and students to manage attendance, marks, and fees.",
+      "tagline": "Built with Kabir Patel",
+      "caseStudy": [
+        {
+          "heading": "Three views of the same records",
+          "body": "Faculty can record attendance and marks for a class. Students see their own results, attendance charts, and fee status. Administrators manage records across the institution."
+        },
+        {
+          "heading": "From database to dashboard",
+          "body": "We used PostgreSQL and Supabase Auth for records and sign-in. A TypeScript and Express API validates requests with Zod. The frontend uses Tailwind CSS and Chart.js and runs on Netlify, with the API on Railway."
+        }
+      ],
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Supabase",
+        "Tailwind CSS"
+      ],
+      "link": "https://edumanage-erp.netlify.app/login_edumanage_erp/code.html",
+      "repo": "https://github.com/Harshshah931/student-erp",
+      "featured": true,
+      "images": [
+        "assets/projects/edumanage-erp/1.webp",
+        "assets/projects/edumanage-erp/2.webp",
+        "assets/projects/edumanage-erp/3.webp",
+        "assets/projects/edumanage-erp/4.webp",
+        "assets/projects/edumanage-erp/5.webp",
+        "assets/projects/edumanage-erp/6.webp",
+        "assets/projects/edumanage-erp/7.webp",
+        "assets/projects/edumanage-erp/8.webp"
+      ],
+      "features": [
+        "12 responsive portal pages backed by a schema with at least 10 relational tables and 5 SQL views",
+        "Attendance trends, marks, and fee information scoped to the signed-in role",
+        "Guided faculty attendance entry and a student warning when attendance falls below 75%"
+      ]
+    },
+    {
+      "slug": "coworkspace-booking-platform",
+      "title": "CoWorkSpace",
+      "description": "A coworking reservation platform where members find available desks or cabins and administrators manage spaces, seats, and bookings.",
+      "longDescription": "CoWorkSpace is a two-sided booking platform: members can browse available coworking spaces, view pricing and seat availability, and book a desk for specific dates — while admins get a full dashboard to manage spaces, add seat units, and monitor every booking made across the platform in real time.",
+      "features": [
+        "Admin dashboard with live metrics: total spaces, total seat units, and total bookings at a glance",
+        "Manage Spaces module for creating and removing coworking locations with pricing and seat capacity",
+        "Manage Seats module for adding individual desk or cabin units to any existing space",
+        "All Bookings view showing every reservation platform-wide with user, dates, price, and confirmation status",
+        "Customer-facing browse and search flow with location filtering and one-click 'View Availability'"
+      ],
+      "caseStudy": [
+        {
+          "heading": "Finding an available seat",
+          "body": "Members can search spaces by location, choose a desk or cabin, and reserve it for a day or a month. The backend checks the requested dates for a booking conflict before confirming."
+        },
+        {
+          "heading": "Managing the space",
+          "body": "Administrators manage the inventory and review reservations through a separate dashboard. A Spring Boot REST API uses JWT authentication and roles to distinguish member and admin actions. Swagger documents the API."
+        }
+      ],
+      "tags": [
+        "Spring Boot",
+        "Java",
+        "JWT",
+        "Spring Data JPA",
+        "JavaScript",
+        "OpenAPI"
+      ],
+      "images": [
+        "assets/projects/coworkspace-booking-platform/1.webp",
+        "assets/projects/coworkspace-booking-platform/2.webp",
+        "assets/projects/coworkspace-booking-platform/3.webp",
+        "assets/projects/coworkspace-booking-platform/4.webp",
+        "assets/projects/coworkspace-booking-platform/5.webp",
+        "assets/projects/coworkspace-booking-platform/6.webp"
+      ],
+      "repo": "https://github.com/Harshshah931/coworkspace-booking-platform"
+    },
+    {
+      "slug": "trident-aegis",
+      "title": "TRIDENT · AEGIS",
+      "area": "Agent engineering · Team project",
+      "description": "I’m building AEGIS, the permissions and emergency-stop layer for my team’s TRIDENT browser agent.",
+      "tags": [
+        "Python",
+        "Playwright",
+        "SQLite"
+      ],
+      "images": [],
+      "caseStudy": [
+        {
+          "heading": "My contribution",
+          "body": "AEGIS checks a proposed browser action against the task’s permissions. Actions that need human approval wait for a decision, which is recorded with the action it authorizes."
+        },
+        {
+          "heading": "Stopping work already in flight",
+          "body": "An operator can pause or stop a task. If a request may already have reached its destination, AEGIS records the uncertain outcome for review before the agent tries again. The decision and delivery history survive a restart."
+        }
+      ],
+      "repo": "https://github.com/kabirpatel1310/TRIDENT-Secure-Autonomous-Browser-Intelligence/tree/integration",
+      "status": "In development",
+      "event": "AgentWare 72-Hour Hackathon"
+    },
+    {
+      "slug": "gem-vault",
+      "title": "Gem Vault",
+      "area": "Game development · Hackathon",
+      "description": "A colour-sorting puzzle game with 50 chambers and an in-game appraiser that suggests a move when the player gets stuck.",
+      "tags": [
+        "JavaScript",
+        "Web Audio API",
+        "HTML/CSS"
+      ],
+      "images": [
+        "assets/projects/gem-vault/chamber.webp",
+        "assets/projects/gem-vault/appraiser.webp",
+        "assets/projects/gem-vault/chambers.webp"
+      ],
+      "caseStudy": [
+        {
+          "heading": "Game design and development",
+          "body": "I worked on game design and development for Puzzle Masters Hackathon 2026 with Kabir, who worked on the interface and hint integration. Players sort gemstones into matching containers as the number of colours increases."
+        },
+        {
+          "heading": "Hints and saved progress",
+          "body": "The appraiser scores legal moves on the current board, including moves that finish a container. Progress is saved on the device so a player can return to an unlocked chamber."
+        }
+      ],
+      "repo": "https://github.com/Harshshah931/gem-vault",
+      "link": "https://harshshah931.github.io/gem-vault/",
+      "captions": [
+        "Opening puzzle in Chamber 1 of the live game.",
+        "The AI Appraiser highlights a suggested move after the first pour.",
+        "Chamber selection showing the current level and locked chambers."
+      ]
+    },
+    {
+      "slug": "vulnix-ai",
+      "title": "Vulnix AI",
+      "area": "Python · Security reporting",
+      "description": "A Streamlit dashboard for reviewing website security settings and exporting evidence for each finding.",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Beautiful Soup"
+      ],
+      "images": [
+        "assets/projects/vulnix-ai/report.webp",
+        "assets/projects/vulnix-ai/finding.webp",
+        "assets/projects/vulnix-ai/cover-art.webp"
+      ],
+      "caseStudy": [
+        {
+          "heading": "From observation to report",
+          "body": "For an authorized site, the dashboard groups observed settings into findings with evidence, confidence, and remediation guidance. A built-in sample report makes the interface available without contacting a website."
+        },
+        {
+          "heading": "Sharing results",
+          "body": "Reports can be exported as HTML, CSV, or JSON. An optional AI summary explains sanitized findings, while the core report works without a model API key."
+        }
+      ],
+      "repo": "https://github.com/Harshshah931/vulnix-ai",
+      "captions": [
+        "HTML report overview generated from Vulnix’s bundled synthetic sample.",
+        "Sample finding with observed evidence, impact, and a recommended fix.",
+        "Illustration inspired by the cyan shield in the Vulnix source code."
+      ],
+      "galleryTitle": "Sample report & artwork"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Data Science Intern",
+      "highlight": "Ascent Labs",
+      "category": "Engineering",
+      "date": "1–28 Dec 2026",
+      "description": "Four-week internship using Python, pandas, NumPy, and scikit-learn for data cleaning, exploratory analysis, visualization, and introductory modeling."
+    },
+    {
+      "title": "Software Engineer, Robotics and Rover Team",
+      "description": "Collaborated with the robotics and rover team on software development, from planning and implementation through deployment.",
+      "date": "Jul 2025 – Nov 2026",
+      "category": "Engineering",
+      "highlight": "Vyom Voyage"
+    },
+    {
+      "title": "Student Brand Ambassador",
+      "description": "Introduced 100+ students to Google Gemini through campus events and hands-on workshops, coordinating with student teams and faculty.",
+      "date": "Aug 2025 – Nov 2025",
+      "category": "Leadership",
+      "highlight": "Google"
+    },
+    {
+      "title": "Google Gemini Campus Ambassador",
+      "description": "Selected to represent the Google Gemini campus program at TCET and help organize student workshops and AI activities.",
+      "category": "Leadership",
+      "highlight": "TCET"
+    },
+    {
+      "title": "Hack in Hills ’26",
+      "highlight": "Unstop",
+      "description": "Certificate of Participation in Hack in Hills ’26.",
+      "category": "Participation",
+      "date": "Nov 2026",
+      "credentialId": "bc5269a8-285a-48dc-9aec-89e0af877c3a"
+    },
+    {
+      "title": "NASA Space Apps Challenge 2026",
+      "highlight": "Unstop",
+      "description": "Certificate of Participation in the 2026 NASA Space Apps Challenge.",
+      "category": "Participation",
+      "date": "Nov 2026",
+      "credentialId": "78e15487-f246-49f4-bcd8-89bfd7e3edae"
+    },
+    {
+      "title": "SEED Hackathon 2026",
+      "highlight": "SEED Global Education",
+      "description": "Certificate of Participation in the hackathon held under the theme “The Age of Autonomy.”",
+      "category": "Participation",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "India AI Impact Buildathon",
+      "description": "Participated in the India AI Impact Buildathon.",
+      "date": "Feb 2026",
+      "category": "Hackathon / Certification",
+      "highlight": "HCL GUVI",
+      "credentialId": "f9Y7xF6O3101972j7B"
+    },
+    {
+      "title": "Programming with JavaScript",
+      "description": "Completed the Coursera course on JavaScript, object-oriented programming, and testing.",
+      "date": "Jan 2026",
+      "category": "Certification",
+      "highlight": "Meta",
+      "credentialId": "X8RIKCBGKDZ2",
+      "link": "https://www.coursera.org/account/accomplishments/verify/X8RIKCBGKDZ2"
+    },
+    {
+      "title": "Introduction to Front-End Development",
+      "description": "Completed the Coursera course on responsive interfaces and the foundations of HTML and CSS.",
+      "date": "Jan 2026",
+      "category": "Certification",
+      "highlight": "Meta",
+      "credentialId": "HKBBJYYM2XP1",
+      "link": "https://www.coursera.org/account/accomplishments/verify/HKBBJYYM2XP1"
+    },
+    {
+      "title": "Java Programming for Beginners",
+      "description": "Completed the Coursera course on Java syntax, control flow, data handling, and object-oriented programming.",
+      "date": "Jan 2026",
+      "category": "Certification",
+      "highlight": "IBM",
+      "credentialId": "SYZI4SNOJGV5",
+      "link": "https://www.coursera.org/account/accomplishments/verify/SYZI4SNOJGV5"
+    },
+    {
+      "title": "GenAI Powered Data Analytics Job Simulation",
+      "description": "Completed Tata’s virtual job simulation on exploratory analysis, risk profiling, prediction, and business reporting.",
+      "date": "Oct 2025",
+      "category": "Job Simulation",
+      "highlight": "Tata · Forage",
+      "credentialId": "HFiryaXow9QN4qeAG"
+    },
+    {
+      "title": "JavaScript Essentials 1",
+      "highlight": "Cisco Networking Academy",
+      "description": "Completed the foundational course in JavaScript syntax, data types, and program logic.",
+      "category": "Certification"
+    },
+    {
+      "title": "JavaScript Essentials 2",
+      "highlight": "Cisco Networking Academy",
+      "description": "Completed the follow-on course covering objects, asynchronous programming, and more complex JavaScript programs.",
+      "category": "Certification"
+    },
+    {
+      "title": "Python Essentials 1",
+      "highlight": "Cisco Networking Academy",
+      "description": "Completed the foundational course on Python data types, control flow, and functions.",
+      "category": "Certification"
+    },
+    {
+      "title": "Python Essentials 2",
+      "highlight": "Cisco Networking Academy",
+      "description": "Completed the follow-on course on Python modules, exceptions, and object-oriented programming.",
+      "category": "Certification"
+    },
+    {
+      "title": "Gen AI Engineering Mastermind",
+      "description": "Completed Outskill’s program on building and scaling generative AI applications.",
+      "category": "Certification",
+      "highlight": "Outskill"
+    },
+    {
+      "title": "Python 3.4.3 Training",
+      "description": "Completed Python training through the Spoken Tutorial Project with a score of 85.71%.",
+      "category": "Certification",
+      "highlight": "IIT Bombay · Spoken Tutorial Project"
+    },
+    {
+      "title": "Power BI: Business Intelligence (Beginner to Advanced)",
+      "description": "Completed 46 hours of training in data modeling, DAX, and interactive dashboard design.",
+      "category": "Certification",
+      "highlight": "Udemy · Biztics Inc."
+    },
+    {
+      "title": "Agentic AI with CrewAI, LangGraph, and Langfuse",
+      "highlight": "SuperAI-A PSR Committee · AI & ML Department",
+      "description": "Participated in a session on frameworks and observability tools for AI agents.",
+      "category": "Workshop"
+    },
+    {
+      "title": "Pixxelhack Webathon 1.0 · Round 1",
+      "highlight": "TCET ACM",
+      "description": "Participated in the first round of the web development competition.",
+      "category": "Participation",
+      "date": "1 Aug 2025"
+    },
+    {
+      "title": "TEDxTCET 2025",
+      "description": "Attended the 2025 TEDxTCET event.",
+      "date": "2025",
+      "category": "Event",
+      "highlight": "TEDx"
+    },
+    {
+      "title": "ISTE Student Member",
+      "description": "Indian Society for Technical Education (ISTE) student member at TCET.",
+      "date": "2025 – 2029",
+      "category": "Membership",
+      "highlight": "ISTE TCET"
+    },
+    {
+      "title": "Rotaract Club of TCET — Member",
+      "description": "Active member participating in community service, leadership initiatives, and youth development programs.",
+      "date": "Jul 2025 – Present",
+      "category": "Community",
+      "highlight": "Rotaract"
+    },
+    {
+      "title": "B.Tech in Artificial Intelligence & Machine Learning",
+      "description": "Thakur College of Engineering & Technology (TCET), Mumbai — Undergraduate degree specializing in AI, Machine Learning, and Computer Science.",
+      "date": "2024 – 2028",
+      "category": "Education",
+      "highlight": "TCET Mumbai"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "C++",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "category": "AI/ML & Data",
+      "items": [
+        "NLP",
+        "Generative AI",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Power BI",
+        "Matplotlib",
+        "Exploratory data analysis"
+      ]
+    },
+    {
+      "category": "Web Dev",
+      "items": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express",
+        "Tailwind CSS",
+        "REST APIs",
+        "Three.js",
+        "Spring Boot",
+        "Chart.js",
+        "Framer Motion"
+      ]
+    },
+    {
+      "category": "Databases",
+      "items": [
+        "MySQL",
+        "SQLite",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "category": "Tools & Platforms",
+      "items": [
+        "Git/GitHub",
+        "Vercel",
+        "VS Code",
+        "Linux",
+        "Coursera",
+        "Forage",
+        "Netlify",
+        "Railway",
+        "Jupyter"
+      ]
+    }
+  ]
+}
