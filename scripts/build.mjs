@@ -209,7 +209,7 @@ function homePage(){
     <h1 id="hero-title" aria-label="Engineering intelligence."><span class="word-line" aria-hidden="true"><span>Engineering</span></span><span class="word-line" aria-hidden="true"><em>intelligence.</em></span></h1>
     <p class="hero-role entrance">${esc(profile.role)}</p><p class="hero-description entrance">${esc(profile.tagline)}</p>
     <div class="actions hero-actions entrance"><a class="button button-primary" href="#projects">${icon('layers')}Explore projects</a>${external(profile.socials.github,'GitHub','button button-secondary','github')}</div>
-    <div class="hero-meta entrance"><span class="availability"><i></i>Ascent Labs intern · Dec 2026</span><span>${icon('pin')}${esc(profile.location)}</span></div></div>
+    <div class="hero-meta entrance"><span>${icon('pin')}${esc(profile.location)}</span></div></div>
     ${sculpture()}</div></section>${techRail()}${projectGallery()}
     <section class="about-band" id="about" aria-labelledby="about-title"><div class="wrap section about-layout"><figure class="profile-card reveal"><div class="profile-frame"><img src="./assets/harsh-shah.webp" loading="lazy" width="960" height="1108" alt="Portrait of ${esc(profile.name)}"></div><figcaption><span>${esc(profile.name)}</span><small>${icon('pin')}${esc(profile.location)}</small></figcaption></figure><div class="about-copy reveal">
     <p class="overline"><b></b>About me</p><h2 id="about-title">Behind the <em>builds.</em></h2><p class="about-bio">${esc(profile.bio)}</p>
