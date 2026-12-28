@@ -271,3 +271,22 @@ html[data-motion=off]::view-transition-group(*),html[data-motion=off]::view-tran
 .timeline-copy .credential-id{font-size:.77rem;line-height:1.55;color:var(--mist);overflow-wrap:anywhere}
 .credential-id code{font:inherit}
 .credential-list .text-link{margin-top:.45rem}
+
+/* Repository artwork shares the existing project gallery's visual language. */
+.repository-artwork{--repo-accent:#a99af5;--repo-glow:#4e3c83;gap:7%;padding:5% 7%;justify-content:center;background:radial-gradient(ellipse at 18% 24%,var(--repo-glow),#201d39 55%,#141624 93%)}
+.repository-artwork.repo-tone-1{--repo-accent:#83cdd9;--repo-glow:#244d66}
+.repository-artwork.repo-tone-2{--repo-accent:#bca1ed;--repo-glow:#523761}
+.repository-artwork:before{background:repeating-linear-gradient(135deg,transparent 0 42px,#ffffff09 43px 44px,transparent 45px 85px);mask-image:linear-gradient(90deg,#000,transparent)}
+.repo-orbit{position:absolute;left:6%;width:36%;aspect-ratio:1;border:1px solid #ffffff30;border-radius:50%;transform:rotate(-25deg) scaleY(.63);box-shadow:0 0 0 18px #ffffff09,0 0 0 37px #ffffff05;pointer-events:none}
+.repo-cover-icon{display:grid;place-items:center;position:relative;width:22%;aspect-ratio:1;flex:none;border:1px solid #ffffff3a;border-radius:22%;color:var(--repo-accent);background:linear-gradient(140deg,#ffffff21,#12132399);box-shadow:0 22px 42px #05071370;transform:rotate(-10deg)}
+.repo-cover-icon .icon{width:55%;height:55%;stroke-width:1.3}
+.repository-artwork .repo-preview{width:64%;min-width:0;margin-right:0;border-color:#343447;border-width:3px;background:#141523;transform:perspective(900px) rotateY(-12deg) rotateX(5deg) rotateZ(1deg)}
+.repo-preview-body{padding:clamp(.65rem,2.4vw,1.6rem);border-top:1px solid #38354b}
+.repo-path{font:400 clamp(.59rem,1.1vw,.8rem)/1.4 var(--mono);color:#aaa5bf;overflow-wrap:anywhere}
+.repo-preview-title{font:550 clamp(1.05rem,3.1vw,2.7rem)/1.1 var(--display);letter-spacing:-.045em;color:#f4f1ff;margin:.45rem 0 .65rem;overflow-wrap:anywhere}
+.repo-preview-meta{display:flex;gap:.35rem;flex-wrap:wrap}
+.repo-preview-meta span{color:var(--repo-accent);border:1px solid #ffffff26;border-radius:4px;background:#ffffff09;padding:.2rem .4rem;font:400 clamp(.58rem,.9vw,.75rem)/1.25 var(--mono)}
+.repo-preview-divider{height:1px;background:#ffffff1c;margin:.7rem 0}
+.repo-preview-stars{font:400 clamp(.59rem,.9vw,.75rem)/1.3 var(--mono);color:#bdb4cf}
+.case-wrap>.repository-artwork{border:1px solid var(--line);border-radius:14px;max-width:100%;aspect-ratio:2.6}
+@media(max-width:600px){.repository-artwork{gap:5%;padding:5%}.repo-cover-icon{width:23%}.repository-artwork .repo-preview{width:70%;transform:none}.repo-preview-body{padding:.6rem}.repo-preview-title{margin:.3rem 0}.repo-preview-divider{margin:.35rem 0}.case-wrap>.repository-artwork{aspect-ratio:1.85}}

@@ -29,7 +29,7 @@ The existing GitHub Actions workflow builds the site and deploys `dist/` on push
 
 The existing Pages workflow runs hourly (best effort), on main pushes and on manual dispatch. Feature branch pushes run tests only; deployment is restricted to main. No new dependencies, database or hosting service is required.
 
-- All discoverable public owned and collaborator repositories are listed, including forks (labelled as forks). Duplicate repository identities are removed. Curated projects keep their existing design and links, while additional repositories appear in expandable lists by relationship.
+- All discoverable public owned and collaborator repositories are listed, including forks (labelled as forks). Duplicate repository identities are removed. Curated projects keep their existing design and links; all additional public repositories use the same project gallery and individual project pages. The portfolio repository itself is excluded.
 - Public repositories with discoverable authored pull requests are listed separately; GitHub search caps results at 1,000 and does not represent every contribution.
 - Private, internal and unverified repositories are excluded. Curated project case studies and associated asset directories are only published when positively verified public. Optional exclusions can be set in src/sync-config.json.
 - Existing certificates and experience remain unchanged. No LinkedIn posts, Drive files, or other personal-account data are fetched.
