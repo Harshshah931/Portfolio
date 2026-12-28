@@ -30,11 +30,15 @@ test('end-to-end provider collection uses public scopes, excludes private curate
    if(u.pathname==='/repos/org/three') return ok(repo('Org/Three'));
    if(u.pathname==='/repos/harshshah931/one') return ok(repo('Harshshah931/One'));
    if(u.pathname==='/repos/team/private') return ok(repo('Team/Private',{private:true}));
+   if(u.pathname==='/repos/Team/Two/readme') return ok({encoding:'base64',content:Buffer.from('# Project\nAn application that turns documents into structured summaries.\n## Features\n- Provides searchable document histories for teams.').toString('base64')});
+   if(u.pathname==='/repos/Org/Three/readme') return new Response('',{status:404});
    throw Error('unexpected request');
  };
  const output=await collect({request,env:{PORTFOLIO_GITHUB_TOKEN:'secret-test',PORTFOLIO_DRIVE_FOLDER:'ignored-folder',PORTFOLIO_LINKEDIN_TOKEN:'ignored-linkedin'},curated:[{slug:'one',repo:'https://github.com/Harshshah931/One'},{slug:'private',repo:'https://github.com/Team/Private'}]});
  assert.deepEqual(output.publicCurated,['one']);
  assert.equal(output.projects.length,3);
+ assert.match(output.projects.find(p=>p.fullName==='Team/Two').story.overview,/structured summaries/);
+ assert.equal(output.projects.find(p=>p.fullName==='Org/Three').story,undefined);
  for(const s of ['secret-test','ignored-folder','ignored-linkedin','Team/Private']) assert.ok(!JSON.stringify(output).includes(s));
 });
 test('provider failure prevents snapshot',async()=>{

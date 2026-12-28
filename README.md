@@ -41,3 +41,7 @@ Create a classic GitHub personal access token with **no scopes**, for public rea
 Never paste credentials into source files, browser JavaScript, chat or Git history. The generated snapshot is ignored by Git and excluded from the deployed site. A failed sync keeps the previous deployment; if a repository becomes private, previously public information is removed on the next successful deploy, not immediately, and caches/history may retain it.
 
 Run npm test for isolated tests, npm run sync with configured environment variables, and REQUIRE_PORTFOLIO_SYNC=1 npm run build for the synchronized local build. Without a snapshot the local build previews the original curated content. Scheduled runs can be delayed or disabled by GitHub after inactivity.
+
+### Automatically generated project case studies
+
+New public projects use the existing case-study layout. During every sync, the public default-branch README is fetched for non-curated repositories and concise plain-text overview, workflow, and feature sections are extracted from its contents. Code blocks, markup, installation commands and potentially sensitive patterns are excluded, and raw README files are not deployed. No model or paid service is required. The extractor is heuristic and does not invent undocumented facts; absent or oversized READMEs fall back to the repository description or a verified project-specific public description, when available. Existing manually curated case studies remain unchanged.

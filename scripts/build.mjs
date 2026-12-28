@@ -33,6 +33,14 @@ const seen = new Set(curatedKeys);
 // Public GitHub projects use the exact same gallery and project-page navigation.
 const syncedProjects = [];
 const projectNames = {'kabirpatel1310/briefready':'BriefReady'};
+// Verified public landing-page copy is a fallback only until the repository has a README.
+const documentedFallback = {
+  'shreyashahidz/securelendai':{
+    overview:'SecureLendAI is a lending-decision security project designed to identify suspicious input and changes in AI-agent memory before a lending decision is made.',
+    sections:[{heading:'What it solves',body:'The project addresses potentially manipulated borrower information and unexplained changes between agent sessions.'},{heading:'How it works',body:'The public interface describes monitoring memory changes, flagging high-risk inputs for review, and logging decisions with clear explanations.'}],
+    features:['Memory drift monitoring across sessions.','Review of potentially risky borrower inputs.','Decision audit records and explanations.'],
+  },
+};
 const projectDescriptions = {
   'harshshah931/openmailtest':'A local-first open-source email studio for writing, designing, and testing emails without mailbox login.',
   'kabirpatel1310/briefready':'An evidence-backed project briefing tool that helps freelancers clarify requirements before quoting or building.',
@@ -43,13 +51,17 @@ for (const repo of sync?.projects || []) {
   seen.add(key);
   const role = repo.role === 'Owner' ? (repo.fork ? 'Fork' : 'Personal project') : repo.role === 'Collaborator' ? 'Collaborative project' : 'Open-source contribution';
   const title = projectNames[key] || repo.name || repo.fullName.split('/')[1];
-  const description = repo.description || projectDescriptions[key] || 'Explore the public repository for its source code and project documentation.';
+  const story = repo.story && (repo.story.overview || repo.story.sections?.length || repo.story.features?.length) ? repo.story : documentedFallback[key];
+  const description = repo.description || projectDescriptions[key] || story?.overview || 'Project details are available in the public source repository.';
+  const caseStudy = (story?.sections || []).filter(s=>typeof s.heading==='string' && typeof s.body==='string');
+  const features = (story?.features || []).filter(f=>typeof f==='string');
   const slug = 'github-' + key.replace('/', '--') + '-' + createHash('sha256').update(key).digest('hex').slice(0,8);
   syncedProjects.push({
     slug,title,description,area:role,repo:'https://github.com/'+repo.fullName,
     repository:repo.fullName,language:repo.language || '',role,
     stars:Number.isSafeInteger(repo.stars) && repo.stars>=0 ? repo.stars : 0,
     tags:repo.language ? [repo.language] : [],images:[],synced:true,
+    longDescription:story?.overview || description,caseStudy,features,
   });
 }
 const projects = [...visibleCurated.filter(p=>!excluded.has(repoKey(p.repo))), ...syncedProjects];
@@ -339,8 +351,8 @@ function casePage(project, i) {
       </section>
       ${gallery(project)}
       <section class="case-detail" aria-labelledby="case-detail-title">
-        <div class="section-heading"><p class="overline">${project.synced ? 'GitHub' : 'Case study'}</p><h2 id="case-detail-title">${project.synced ? 'Project overview' : 'Behind the build'}<span>.</span></h2></div>
-        ${project.synced ? `<p class="case-overview">${esc(project.description)}</p><div class="case-features"><h3>Repository details</h3><ul><li>${esc(project.role)}</li><li>${esc(project.repository)}</li>${project.language ? `<li>Primary language: ${esc(project.language)}</li>` : ''}<li>${project.stars} GitHub stars</li></ul></div>` : project.longDescription ? `<p class="case-overview">${esc(project.longDescription)}</p>` : ''}
+        <div class="section-heading"><p class="overline">Case study</p><h2 id="case-detail-title">Behind the build<span>.</span></h2></div>
+        ${project.longDescription ? `<p class="case-overview">${esc(project.longDescription)}</p>` : ''}
         <div class="case-story">
           ${(project.caseStudy ?? []).map(section => `<article class="reveal"><h3>${esc(section.heading)}</h3><p>${esc(section.body)}</p></article>`).join('')}
         </div>

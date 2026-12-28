@@ -1,5 +1,6 @@
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { readmeStory, decodeReadme } from './readme-story.mjs';
 
 export const LOGIN = 'Harshshah931';
 const slug = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -77,7 +78,16 @@ export async function collect({env=process.env, request=fetch, curated=[], exclu
     const repo=await lookup(name);
     if(publicRepo(repo)) publicCurated.push(item.slug);
   }
-  return {version:1,syncedAt:new Date().toISOString(),publicCurated,projects:projectRows(owned,collaborators,contributions,excluded)};
+  const projects=projectRows(owned,collaborators,contributions,excluded);
+  const curatedNames=new Set(curated.map(item=>repoName(item.repo)));
+  for(const project of projects){
+    if(curatedNames.has(githubName(project.fullName)))continue;
+    // Only read docs after the public visibility/exclusion check above.
+    const document=await github('/repos/'+project.fullName+'/readme',false,true);
+    const readme=decodeReadme(document);
+    if(readme) project.story=readmeStory(readme,project.description);
+  }
+  return {version:1,syncedAt:new Date().toISOString(),publicCurated,projects};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   try {
