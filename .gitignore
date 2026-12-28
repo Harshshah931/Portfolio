@@ -25,3 +25,7 @@ dist-ssr
 
 # Gemini / Antigravity
 .gemini
+
+# Generated source snapshot; never commit
+src/sync.local.json
+.env*

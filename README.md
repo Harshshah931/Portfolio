@@ -24,3 +24,20 @@ Choose a project to switch the featured interface. The project selector also sup
 ## GitHub Pages
 
 The existing GitHub Actions workflow builds the site and deploys `dist/` on pushes to `main` when Pages uses GitHub Actions. Relative page and asset paths work under `/Portfolio/`, and links in the original `#/projects/SLUG` format continue to open their case studies.
+
+## Automatic public GitHub synchronization
+
+The existing Pages workflow runs hourly (best effort), on main pushes and on manual dispatch. Feature branch pushes run tests only; deployment is restricted to main. No new dependencies, database or hosting service is required.
+
+- All discoverable public owned and collaborator repositories are listed, including forks (labelled as forks). Duplicate repository identities are removed. Curated projects keep their existing design and links, while additional repositories appear in expandable lists by relationship.
+- Public repositories with discoverable authored pull requests are listed separately; GitHub search caps results at 1,000 and does not represent every contribution.
+- Private, internal and unverified repositories are excluded. Curated project case studies and associated asset directories are only published when positively verified public. Optional exclusions can be set in src/sync-config.json.
+- Existing certificates and experience remain unchanged. No LinkedIn posts, Drive files, or other personal-account data are fetched.
+
+### One-time setup (before merging/deploying)
+
+Create a classic GitHub personal access token with **no scopes**, for public read access only, and store it in this repository's Actions secret named PORTFOLIO_GITHUB_TOKEN. Set an expiry and renew when needed. Accept collaborator invitations. Do not grant private-repository access or write scopes. GitHub or organization policies may restrict collaborator discoverability; validate the token against your expected public repositories before deploying. A missing or failed token blocks automatic deployment instead of silently omitting collaborators.
+
+Never paste credentials into source files, browser JavaScript, chat or Git history. The generated snapshot is ignored by Git and excluded from the deployed site. A failed sync keeps the previous deployment; if a repository becomes private, previously public information is removed on the next successful deploy, not immediately, and caches/history may retain it.
+
+Run npm test for isolated tests, npm run sync with configured environment variables, and REQUIRE_PORTFOLIO_SYNC=1 npm run build for the synchronized local build. Without a snapshot the local build previews the original curated content. Scheduled runs can be delayed or disabled by GitHub after inactivity.
