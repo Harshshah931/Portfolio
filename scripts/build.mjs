@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const out = new URL('dist/', root);
@@ -10,9 +10,24 @@ const versioned = async filename => {
 };
 const sourceAssets = ['assets/site.css','assets/site.js','assets/field-model.js','assets/field-gpu.js','assets/motion.js'];
 const [stylesheet, script, fieldModel, fieldGpu, motionScript] = await Promise.all(sourceAssets.map(versioned));
-const {profile, projects, achievements, skills} = JSON.parse(
+const {profile, projects: curatedProjects, achievements: curatedAchievements, skills} = JSON.parse(
   await readFile(new URL('src/content.json', root), 'utf8')
 );
+
+// A deployment must have a fresh, generated public-only snapshot.
+let sync = null;
+try {
+  sync = JSON.parse(await readFile(new URL('src/sync.local.json',root),'utf8'));
+} catch (error) {
+  if (error.code !== 'ENOENT' || process.env.REQUIRE_PORTFOLIO_SYNC === '1') throw error;
+}
+if (sync && (sync.version !== 1 || !['publicCurated','projects'].every(k=>Array.isArray(sync[k])))) throw new Error('Invalid sync snapshot');
+const projects = sync ? curatedProjects.filter(p=>sync.publicCurated.includes(p.slug)) : curatedProjects;
+const normalize = value => String(value).trim().toLowerCase();
+const achievements = curatedAchievements;
+const repoKey = url => { try { return new URL(url).pathname.split('/').filter(Boolean).slice(0,2).join('/').toLowerCase(); } catch { return ''; } };
+const curatedKeys = new Set(projects.map(p=>repoKey(p.repo)));
+const syncedProjects = (sync?.projects || []).filter(p=>!curatedKeys.has(normalize(p.fullName)));
 
 const details = {
   'chess-ai': {
@@ -184,6 +199,7 @@ function projectVisual(project) {
 }
 
 function projectGallery(){
+  if (!work.length) return '<section class="wrap section" id="projects"><h2>Projects</h2><p>See public repositories below.</p></section>';
   const short={
     'chess-ai':'A playable chess engine built around minimax search and alpha-beta pruning.',
     'edumanage-erp':'A college management platform with dedicated portals for faculty, students, and administrators.',
@@ -201,6 +217,17 @@ function projectGallery(){
   return `<section class="wrap section work-section" id="projects" aria-labelledby="work-title"><div class="section-heading split-heading reveal"><div><p class="overline"><b></b>Portfolio</p><h2 id="work-title">Selected <em>work.</em></h2></div>${external(profile.socials.github,'GitHub profile','quiet-link','github')}</div><div class="work-gallery reveal"><div class="work-list" aria-label="Projects">${selector}</div><div class="work-display">${panels}</div></div></section>`;
 }
 
+function syncedSection() {
+  if (!sync) return '';
+  const groups = ['Owner','Collaborator','Contributor'].map(role=>{
+    const items=syncedProjects.filter(p=>p.role===role);
+    if(!items.length) return '';
+    const label={Owner:'More projects I own',Collaborator:'Collaborative projects',Contributor:'Public pull request contributions'}[role];
+    return `<details class="credentials"><summary><span>${label}</span><span class="credential-total">${items.length} repositories</span><span class="details-symbol">${icon('plus')}${icon('minus')}</span></summary><ul class="credential-list">${items.map(p=>`<li><div class="timeline-copy"><p class="overline issuer">${esc(p.fullName)}${p.fork ? ' · Fork' : ''}</p><h3>${esc(p.name)}</h3><p>${esc(p.description || 'Public GitHub repository.')}</p>${tags([...(p.language ? [p.language] : []), ...(Number.isSafeInteger(p.stars) ? [p.stars+' stars'] : [])])}${external(p.url,'GitHub repository','text-link','github')}</div></li>`).join('')}</ul></details>`;
+  }).join('');
+  return `<section class="wrap section" aria-labelledby="sync-title"><div class="section-heading"><p class="overline"><b></b>Automatic updates</p><h2 id="sync-title">More <em>work.</em></h2><p>Public GitHub repositories and contributions, updated during deployment.${sync.syncedAt ? ' Last synced: '+esc(new Date(sync.syncedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}))+' IST.' : ''}</p></div>${groups || '<p>No additional repositories are currently available.</p>'}</section>`;
+}
+
 function homePage(){
   const skillIcons=['terminal','chip','grid','data','layers'];
   return page({title:`${profile.name} — ${profile.role}`,description:profile.bio,body:`
@@ -210,7 +237,7 @@ function homePage(){
     <p class="hero-role entrance">${esc(profile.role)}</p><p class="hero-description entrance">${esc(profile.tagline)}</p>
     <div class="actions hero-actions entrance"><a class="button button-primary" href="#projects">${icon('layers')}Explore projects</a>${external(profile.socials.github,'GitHub','button button-secondary','github')}</div>
     <div class="hero-meta entrance"><span>${icon('pin')}${esc(profile.location)}</span></div></div>
-    ${sculpture()}</div></section>${techRail()}${projectGallery()}
+    ${sculpture()}</div></section>${techRail()}${projectGallery()}${syncedSection()}
     <section class="about-band" id="about" aria-labelledby="about-title"><div class="wrap section about-layout"><figure class="profile-card reveal"><div class="profile-frame"><img src="./assets/harsh-shah.webp" loading="lazy" width="960" height="1108" alt="Portrait of ${esc(profile.name)}"></div><figcaption><span>${esc(profile.name)}</span><small>${icon('pin')}${esc(profile.location)}</small></figcaption></figure><div class="about-copy reveal">
     <p class="overline"><b></b>About me</p><h2 id="about-title">Behind the <em>builds.</em></h2><p class="about-bio">${esc(profile.bio)}</p>
     <dl class="about-facts"><div><dt>Education</dt><dd>${esc(education.title)}</dd></div><div><dt>College</dt><dd>${esc(education.highlight)}</dd></div><div><dt>Class</dt><dd>${esc(education.date)}</dd></div><div><dt>Featured projects</dt><dd>${work.length}+</dd></div></dl>
@@ -294,6 +321,15 @@ function casePage(project, i) {
 await rm(out, {recursive: true, force: true});
 await mkdir(out, {recursive: true});
 await cp(new URL('assets/', root), new URL('assets/', out), {recursive: true});
+if (sync) {
+  const allowed = new Set(projects.map(p=>p.slug));
+  const directory = new URL('assets/projects/',out);
+  try {
+    for (const entry of await readdir(directory,{withFileTypes:true})) {
+      if (!allowed.has(entry.name)) await rm(new URL(entry.name,directory),{recursive:true,force:true});
+    }
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
+}
 await Promise.all([
   ...[stylesheet,script,fieldModel,fieldGpu,motionScript].map((name,i)=>rename(new URL(sourceAssets[i],out),new URL(name,out))),
 ]);
