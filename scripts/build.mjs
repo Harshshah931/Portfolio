@@ -22,12 +22,37 @@ try {
   if (error.code !== 'ENOENT' || process.env.REQUIRE_PORTFOLIO_SYNC === '1') throw error;
 }
 if (sync && (sync.version !== 1 || !['publicCurated','projects'].every(k=>Array.isArray(sync[k])))) throw new Error('Invalid sync snapshot');
-const projects = sync ? curatedProjects.filter(p=>sync.publicCurated.includes(p.slug)) : curatedProjects;
+const visibleCurated = sync ? curatedProjects.filter(p=>sync.publicCurated.includes(p.slug)) : curatedProjects;
 const normalize = value => String(value).trim().toLowerCase();
 const achievements = curatedAchievements;
 const repoKey = url => { try { return new URL(url).pathname.split('/').filter(Boolean).slice(0,2).join('/').toLowerCase(); } catch { return ''; } };
-const curatedKeys = new Set(projects.map(p=>repoKey(p.repo)));
-const syncedProjects = (sync?.projects || []).filter(p=>!curatedKeys.has(normalize(p.fullName)));
+const config = JSON.parse(await readFile(new URL('src/sync-config.json', root), 'utf8'));
+const excluded = new Set(config.exclude.map(normalize));
+const curatedKeys = new Set(visibleCurated.map(p=>repoKey(p.repo)));
+const seen = new Set(curatedKeys);
+// Public GitHub projects use the exact same gallery and project-page navigation.
+const syncedProjects = [];
+const projectNames = {'kabirpatel1310/briefready':'BriefReady'};
+const projectDescriptions = {
+  'harshshah931/openmailtest':'A local-first open-source email studio for writing, designing, and testing emails without mailbox login.',
+  'kabirpatel1310/briefready':'An evidence-backed project briefing tool that helps freelancers clarify requirements before quoting or building.',
+};
+for (const repo of sync?.projects || []) {
+  const key = normalize(repo.fullName);
+  if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/.test(key) || excluded.has(key) || seen.has(key)) continue;
+  seen.add(key);
+  const role = repo.role === 'Owner' ? (repo.fork ? 'Fork' : 'Personal project') : repo.role === 'Collaborator' ? 'Collaborative project' : 'Open-source contribution';
+  const title = projectNames[key] || repo.name || repo.fullName.split('/')[1];
+  const description = repo.description || projectDescriptions[key] || 'Explore the public repository for its source code and project documentation.';
+  const slug = 'github-' + key.replace('/', '--') + '-' + createHash('sha256').update(key).digest('hex').slice(0,8);
+  syncedProjects.push({
+    slug,title,description,area:role,repo:'https://github.com/'+repo.fullName,
+    repository:repo.fullName,language:repo.language || '',role,
+    stars:Number.isSafeInteger(repo.stars) && repo.stars>=0 ? repo.stars : 0,
+    tags:repo.language ? [repo.language] : [],images:[],synced:true,
+  });
+}
+const projects = [...visibleCurated.filter(p=>!excluded.has(repoKey(p.repo))), ...syncedProjects];
 
 const details = {
   'chess-ai': {
@@ -185,7 +210,25 @@ function projectContact(project) {
   return `<p class="project-request">${intro}${external(profile.socials.linkedin,'contact me on LinkedIn','text-link')}.</p>`;
 }
 
+function repositoryCover(project) {
+  const tone = createHash('sha256').update(project.repository).digest()[0] % 3;
+  return `<div class="project-visual repository-artwork repo-tone-${tone}">
+    <div class="repo-orbit" aria-hidden="true"></div>
+    <div class="repo-cover-icon" aria-hidden="true">${icon('github')}</div>
+    <div class="repo-preview screen-frame">
+      <span class="screen-top" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="repo-preview-body">
+        <p class="repo-path">${esc(project.repository)}</p>
+        <p class="repo-preview-title">${esc(project.title)}</p>
+        <div class="repo-preview-meta"><span>${esc(project.role)}</span>${project.language ? `<span>${esc(project.language)}</span>` : ''}</div>
+        <div class="repo-preview-divider"></div><span class="repo-preview-stars">★ ${project.stars} ${project.stars===1?'star':'stars'} on GitHub</span>
+      </div>
+    </div>
+  </div>`;
+}
+
 function projectVisual(project) {
+  if (project.synced) return repositoryCover(project);
   const slug = esc(project.slug);
   const image = cover(project);
   if (image) {
@@ -199,7 +242,7 @@ function projectVisual(project) {
 }
 
 function projectGallery(){
-  if (!work.length) return '<section class="wrap section" id="projects"><h2>Projects</h2><p>See public repositories below.</p></section>';
+  if (!work.length) return '<section class="wrap section" id="projects"><h2>Projects</h2><p>No public projects are available at the moment.</p></section>';
   const short={
     'chess-ai':'A playable chess engine built around minimax search and alpha-beta pruning.',
     'edumanage-erp':'A college management platform with dedicated portals for faculty, students, and administrators.',
@@ -212,20 +255,9 @@ function projectGallery(){
     const slug=esc(p.slug);
     const externalAction=p.link ? external(p.link,'Live demo','text-link') : p.repo ? external(p.repo,'Source code','text-link','github') : '';
     return `<article class="work-panel panel-${slug}" id="panel-${slug}" data-panel="${slug}" ${i?'hidden':''}>${projectVisual(p)}
-      <div class="work-panel-foot"><div><h3><a class="work-title-link" href="${projectUrl(p)}" aria-label="Open ${esc(p.title)} case study">${esc(p.title)}</a></h3><p>${esc(short[p.slug]||p.description)}</p>${p.images?.length ? '' : projectContact(p)}${tags(p.tags.slice(0,3))}</div><div class="work-actions"><a class="button button-primary small" href="${projectUrl(p)}">Case study</a>${externalAction}</div></div></article>`;
+      <div class="work-panel-foot"><div><h3><a class="work-title-link" href="${projectUrl(p)}" aria-label="Open ${esc(p.title)} ${p.synced ? 'project details' : 'case study'}">${esc(p.title)}</a></h3><p>${esc(short[p.slug]||p.description)}</p>${p.images?.length || p.synced ? '' : projectContact(p)}${tags(p.tags.slice(0,3))}</div><div class="work-actions"><a class="button button-primary small" href="${projectUrl(p)}">${p.synced ? 'Project details' : 'Case study'}</a>${externalAction}</div></div></article>`;
   }).join('');
   return `<section class="wrap section work-section" id="projects" aria-labelledby="work-title"><div class="section-heading split-heading reveal"><div><p class="overline"><b></b>Portfolio</p><h2 id="work-title">Selected <em>work.</em></h2></div>${external(profile.socials.github,'GitHub profile','quiet-link','github')}</div><div class="work-gallery reveal"><div class="work-list" aria-label="Projects">${selector}</div><div class="work-display">${panels}</div></div></section>`;
-}
-
-function syncedSection() {
-  if (!sync) return '';
-  const groups = ['Owner','Collaborator','Contributor'].map(role=>{
-    const items=syncedProjects.filter(p=>p.role===role);
-    if(!items.length) return '';
-    const label={Owner:'More projects I own',Collaborator:'Collaborative projects',Contributor:'Public pull request contributions'}[role];
-    return `<details class="credentials"><summary><span>${label}</span><span class="credential-total">${items.length} repositories</span><span class="details-symbol">${icon('plus')}${icon('minus')}</span></summary><ul class="credential-list">${items.map(p=>`<li><div class="timeline-copy"><p class="overline issuer">${esc(p.fullName)}${p.fork ? ' · Fork' : ''}</p><h3>${esc(p.name)}</h3><p>${esc(p.description || 'Public GitHub repository.')}</p>${tags([...(p.language ? [p.language] : []), ...(Number.isSafeInteger(p.stars) ? [p.stars+' stars'] : [])])}${external(p.url,'GitHub repository','text-link','github')}</div></li>`).join('')}</ul></details>`;
-  }).join('');
-  return `<section class="wrap section" aria-labelledby="sync-title"><div class="section-heading"><p class="overline"><b></b>Automatic updates</p><h2 id="sync-title">More <em>work.</em></h2><p>Public GitHub repositories and contributions, updated during deployment.${sync.syncedAt ? ' Last synced: '+esc(new Date(sync.syncedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}))+' IST.' : ''}</p></div>${groups || '<p>No additional repositories are currently available.</p>'}</section>`;
 }
 
 function homePage(){
@@ -237,7 +269,7 @@ function homePage(){
     <p class="hero-role entrance">${esc(profile.role)}</p><p class="hero-description entrance">${esc(profile.tagline)}</p>
     <div class="actions hero-actions entrance"><a class="button button-primary" href="#projects">${icon('layers')}Explore projects</a>${external(profile.socials.github,'GitHub','button button-secondary','github')}</div>
     <div class="hero-meta entrance"><span>${icon('pin')}${esc(profile.location)}</span></div></div>
-    ${sculpture()}</div></section>${techRail()}${projectGallery()}${syncedSection()}
+    ${sculpture()}</div></section>${techRail()}${projectGallery()}
     <section class="about-band" id="about" aria-labelledby="about-title"><div class="wrap section about-layout"><figure class="profile-card reveal"><div class="profile-frame"><img src="./assets/harsh-shah.webp" loading="lazy" width="960" height="1108" alt="Portrait of ${esc(profile.name)}"></div><figcaption><span>${esc(profile.name)}</span><small>${icon('pin')}${esc(profile.location)}</small></figcaption></figure><div class="about-copy reveal">
     <p class="overline"><b></b>About me</p><h2 id="about-title">Behind the <em>builds.</em></h2><p class="about-bio">${esc(profile.bio)}</p>
     <dl class="about-facts"><div><dt>Education</dt><dd>${esc(education.title)}</dd></div><div><dt>College</dt><dd>${esc(education.highlight)}</dd></div><div><dt>Class</dt><dd>${esc(education.date)}</dd></div><div><dt>Featured projects</dt><dd>${work.length}+</dd></div></dl>
@@ -249,6 +281,7 @@ function homePage(){
 }
 
 function gallery(project) {
+  if (project.synced) return repositoryCover(project);
   const images = project.images ?? [];
   if (images.length === 0) {
     return `<section class="case-request" aria-labelledby="screens-title">
@@ -306,8 +339,8 @@ function casePage(project, i) {
       </section>
       ${gallery(project)}
       <section class="case-detail" aria-labelledby="case-detail-title">
-        <div class="section-heading"><p class="overline">Case study</p><h2 id="case-detail-title">Behind the build<span>.</span></h2></div>
-        ${project.longDescription ? `<p class="case-overview">${esc(project.longDescription)}</p>` : ''}
+        <div class="section-heading"><p class="overline">${project.synced ? 'GitHub' : 'Case study'}</p><h2 id="case-detail-title">${project.synced ? 'Project overview' : 'Behind the build'}<span>.</span></h2></div>
+        ${project.synced ? `<p class="case-overview">${esc(project.description)}</p><div class="case-features"><h3>Repository details</h3><ul><li>${esc(project.role)}</li><li>${esc(project.repository)}</li>${project.language ? `<li>Primary language: ${esc(project.language)}</li>` : ''}<li>${project.stars} GitHub stars</li></ul></div>` : project.longDescription ? `<p class="case-overview">${esc(project.longDescription)}</p>` : ''}
         <div class="case-story">
           ${(project.caseStudy ?? []).map(section => `<article class="reveal"><h3>${esc(section.heading)}</h3><p>${esc(section.body)}</p></article>`).join('')}
         </div>
