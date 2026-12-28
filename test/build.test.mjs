@@ -15,7 +15,7 @@ test('deployment build requires a snapshot and filters static output', async()=>
    await writeFile(join(root,'assets/projects/mock-private/test.txt'),'synthetic private screenshot');
    await writeFile(join(root,'src/sync.local.json'),JSON.stringify({
      version:1, publicCurated:['chess-ai'],
-     projects:[{name:'<script>alert(1)</script>',fullName:'Team/Public',role:'Collaborator',description:'<img src=x onerror=alert(1)>',language:'Python',url:'https://github.com/Team/Public'},{name:'Portfolio',fullName:'Harshshah931/Portfolio',role:'Owner',url:'https://github.com/Harshshah931/Portfolio'},{name:'Chess',fullName:'Harshshah931/chess-ai',role:'Owner',url:'https://github.com/Harshshah931/chess-ai'}],
+     projects:[{name:'<script>alert(1)</script>',fullName:'Team/Public',role:'Collaborator',description:'<img src=x onerror=alert(1)>',language:'Python',story:{overview:'A public project that organizes notes.',sections:[{heading:'How it works',body:'A testable, documented approach.'}],features:['Search documents with ordinary words.']},url:'https://github.com/Team/Public'},{name:'Portfolio',fullName:'Harshshah931/Portfolio',role:'Owner',url:'https://github.com/Harshshah931/Portfolio'},{name:'Chess',fullName:'Harshshah931/chess-ai',role:'Owner',url:'https://github.com/Harshshah931/chess-ai'}],
      certificates:[{title:'Programming with JavaScript',description:'duplicate'},{title:'Fixture Certificate',category:'Certification',description:'Test fixture',link:'https://drive.google.com/file/d/abcDEF_123456/view',linkLabel:'View certificate'}],posts:[]
    }));
    const run=build(); assert.equal(run.status,0,run.stderr);
@@ -30,7 +30,8 @@ test('deployment build requires a snapshot and filters static output', async()=>
    assert.match(html,/repository-artwork/);
    const slug=html.match(/data-work="(github-team--public-[a-f0-9]{8})"/)[1];
    const detail=await readFile(join(root,'dist/projects',slug,'index.html'),'utf8');
-   assert.ok(detail.includes('Repository details') && detail.includes('https://github.com/Team/Public'));
+   assert.ok(!detail.includes('Repository details') && detail.includes('https://github.com/Team/Public'));
+   assert.ok(detail.includes('Behind the build') && detail.includes('A public project that organizes notes.') && detail.includes('How it works') && detail.includes('Search documents with ordinary words.'));
    assert.equal(html.split('Programming with JavaScript').length,2);
    assert.ok(!html.includes('Online Banking System'));
    assert.ok(!html.includes('Share on LinkedIn'));
